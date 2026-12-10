@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[refresh_all_tables]"
+        },
+        "linkedService": {
+          "name": "sales",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "@pipeline().libraryVariables.gold_warehouse_id",
+              "endpoint": "@pipeline().libraryVariables.gold_warehouse_sql_endpoint",
+              "workspaceId": "@pipeline().DataFactory"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "run_create_gold_warehouse_tables",
+        "dependsOn": []
+      }
+    ],
+    "libraryVariables": {
+      "gold_warehouse_sql_endpoint": {
+        "type": "String",
+        "variableName": "gold_warehouse_sql_endpoint",
+        "libraryName": "environment_settings"
+      },
+      "gold_warehouse_id": {
+        "type": "String",
+        "variableName": "gold_warehouse_id",
+        "libraryName": "environment_settings"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+$schema: https://developer.microsoft.com/json-schemas/fabric/item/deploymentPlan/definition/plan/1.0.0/schema.json
+version: 1.0.0
+groups:
+  - name: environment_settings_Variables
+    logicalId: 65835c02-c7a9-43ae-9185-9f1a1649dff2
+    postActions:
+      - name: set_valueset_for_variable_library_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002003
+          parameters:
+            - name: target_environment
+              value: prod
+    options:
+      - ActiveValueSetName: prod
+  - name: sales_bronze_Lakehouse
+    logicalId: fbce7361-e8ba-4b02-b848-2c8d0cf21f7c
+    dependsOn:
+      - groupName: environment_settings_Variables
+  - name: sales_silver_Lakehouse
+    logicalId: 6f800d43-2285-4fd7-b2d2-3b74c159e425
+    postActions:
+      - name: create_silver_lakehouse_tables_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000001001
+      - name: refresh_sql_endpoint_metadata_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002006
+        dependsOn:
+          - actionName: create_silver_lakehouse_tables_SynapseNotebook
+    dependsOn:
+      - groupName: sales_bronze_Lakehouse
+  - name: sales_Warehouse
+    logicalId: 37c7f508-ea96-4595-bbfb-30698142feaa
+    postActions:
+      - name: update_warehouse_variables_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002005
+      - name: create_gold_warehouse_tables_Pipeline
+        job:
+          type: Execute
+          logicalId: 6fe77003-c335-45dd-a86e-36649ba909e8
+        dependsOn:
+          - actionName: update_warehouse_variables_SynapseNotebook
+    dependsOn:
+      - groupName: sales_silver_Lakehouse
+  - name: Product Sales Model_dataset
+    logicalId: 370a4b9f-3a38-4eab-a415-ddd380b49e34
+    postActions:
+      - name: connect_model_to_warehouse_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002009
+    dependsOn:
+      - groupName: sales_Warehouse
+  - name: Product Sales Summary_report
+    logicalId: 4ebdebe6-d966-44fc-aab0-11995969de4c
+    dependsOn:
+      - groupName: Product Sales Model_dataset
+  - name: Product Sales Time Intelligence_report
+    logicalId: c5367123-424a-41da-bfc7-646c428d5ce6
+    dependsOn:
+      - groupName: Product Sales Model_dataset
+  - name: Product Sales Top 10 Cities_report
+    logicalId: f237c89e-d118-4278-ae65-5c0b9206d399
+    dependsOn:
+      - groupName: Product Sales Model_dataset

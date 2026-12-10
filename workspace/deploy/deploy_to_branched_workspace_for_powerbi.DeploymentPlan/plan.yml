@@ -1,0 +1,15 @@
+$schema: https://developer.microsoft.com/json-schemas/fabric/item/deploymentPlan/definition/plan/1.0.0/schema.json
+version: 1.0.0
+groups:
+  - name: deployment_logs_Lakehouse
+    logicalId: 4c55efee-1b86-49d7-a1d6-6b1f9f6e3479
+  - name: Product Sales Model_dataset
+    logicalId: 370a4b9f-3a38-4eab-a415-ddd380b49e34
+    postActions:
+      - name: connect_model_to_dev_warehouse_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002008
+    dependsOn:
+      - groupName: deployment_logs_Lakehouse
+  

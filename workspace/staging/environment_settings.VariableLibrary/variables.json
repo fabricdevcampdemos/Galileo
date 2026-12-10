@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "adls_server",
+      "note": "some note",
+      "type": "String",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/"
+    },
+    {
+      "name": "adls_container_name",
+      "note": "some note",
+      "type": "String",
+      "value": "sampledata"
+    },
+    {
+      "name": "adls_container_path",
+      "note": "some note",
+      "type": "String",
+      "value": "/productsales/dev/"
+    },
+    {
+      "name": "adls_path",
+      "note": "some note",
+      "type": "String",
+      "value": "sampledata/productsales/dev/"
+    },
+    {
+      "name": "adls_full_path",
+      "note": "some note",
+      "type": "String",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/sampledata/productsales/dev/"
+    },
+    {
+      "name": "adls_connection_id",
+      "note": "some note",
+      "type": "String",
+      "value": "42dacda5-1fc7-4804-9a03-d813ad4b11e6"
+    },
+    {
+      "name": "adls_connection",
+      "note": "some note",
+      "type": "ConnectionReference",
+      "value": {
+        "connectionId": "42dacda5-1fc7-4804-9a03-d813ad4b11e6"
+      }
+    },
+    {
+      "name": "gold_warehouse_id",
+      "note": "some note",
+      "type": "String",
+      "value": "ff8d8e31-6bee-4ca8-8df9-b1103603cfe0"
+    },
+    {
+      "name": "gold_warehouse_sql_endpoint",
+      "note": "some note",
+      "type": "String",
+      "value": "4zzdkw4hunvuhp4ttpl5hvkkzm-knntb4ekp4fehka5yyjxcf23x4.datawarehouse.fabric.microsoft.com"
+    }
+  ]
+}

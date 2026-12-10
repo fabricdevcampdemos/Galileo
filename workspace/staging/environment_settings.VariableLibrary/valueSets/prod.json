@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "prod",
+  "variableOverrides": [
+    {
+      "name": "adls_server",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/"
+    },
+    {
+      "name": "adls_container_name",
+      "value": "sampledata"
+    },
+    {
+      "name": "adls_container_path",
+      "value": "/productsales/prod/"
+    },
+    {
+      "name": "adls_path",
+      "value": "sampledata/productsales/prod/"
+    },
+    {
+      "name": "adls_full_path",
+      "value": "https://fabricdevcampdemos.dfs.core.windows.net/sampledata/productsales/prod/"
+    },
+    {
+      "name": "adls_connection_id",
+      "value": "90f60eca-2be0-4efe-bb36-5dc73f7d4195"
+    },
+    {
+      "name": "adls_connection",
+      "value": {
+        "connectionId": "90f60eca-2be0-4efe-bb36-5dc73f7d4195"
+      }
+    }
+  ]
+}

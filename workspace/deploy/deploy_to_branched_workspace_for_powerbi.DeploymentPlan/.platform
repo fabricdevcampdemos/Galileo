@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DeploymentPlan",
+    "displayName": "deploy_to_branched_workspace_for_powerbi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b24c5718-6a81-88f7-40d1-14e7519a70f7"
+  }
+}
